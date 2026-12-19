@@ -6,20 +6,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<!-- Google Analytics (GA4): pegar aquí el ID de medición cuando el cliente lo entregue y quitar el comentario.
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+-->
 <style>
-/* Layout: estructura de portal tipo tienda (barra superior, cabecera de 3 filas, slider, categorías, tarjetas, banners, garantías, noticias, footer en columnas)
-   con la identidad RICNES: noche de estadio, dorado de sello de récord, rojo de transmisión. Un solo tema oscuro. */
+/* Layout: estructura de portal tipo tienda (barra superior, cabecera, slider, categorías, tarjetas, banners, garantías, noticias, footer en columnas).
+   Versión 2: fondo claro, como pidió el cliente. Colores por marca: RICNES dorado y negro, Desafío 21 rojo, negro y blanco,
+   Fundación Proyecto Primero Patria azul y blanco. Barra superior, banners de marca y footer quedan oscuros (clase .dk). */
 :root{
-  --ink:#08090E; --night:#0F1527; --panel:#141A2E; --panel-2:#1A2139; --line:#2A3150;
-  --gold:#E2B13C; --gold-hi:#F8DE8C; --gold-lo:#9A6B14;
+  --ink:#FFFFFF; --night:#F6F2EA; --panel:#FFFFFF; --panel-2:#FBF7EE; --line:#E5DDCC;
+  --gold:#D4A23A; --gold-hi:#F8DE8C; --gold-lo:#9A6B14; --gold-ink:#8C5F0E;
   --red:#D9252D; --red-deep:#7A0F16;
-  --bone:#F4EFE4; --mute:#A9A8BC;
+  --blue:#1B3F8F; --blue-deep:#0F2558; --blue-soft:#EEF3FC;
+  --bone:#14151B; --mute:#5C5E6A;
   --display:"Big Shoulders Display","Arial Narrow","Impact",sans-serif;
   --body:"Archivo","Segoe UI",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"Consolas",monospace;
   --gl:max(16px, env(safe-area-inset-left, 0px)); --gr:max(16px, env(safe-area-inset-right, 0px));
-  color-scheme:dark;
+  color-scheme:light;
 }
+/* Zonas oscuras: devuelven los tonos de noche para que el texto claro siga siendo legible */
+.dk,.topbar,footer,.mob-bar,.promo,.bnr{--ink:#08090E;--night:#0F1527;--panel:#141A2E;--panel-2:#1A2139;--line:#2A3150;--bone:#F4EFE4;--mute:#B4B3C6;--gold-ink:#E2B13C;color:var(--bone)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:130px}
 body{background:var(--ink);color:var(--bone);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
@@ -27,15 +35,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 img{max-width:100%;display:block}
 a{color:inherit}
 button{font-family:inherit}
-:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:3px solid var(--gold-ink);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1280px;margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
 h1,h2,h3,h4{font-family:var(--display);font-weight:900;line-height:.95;text-transform:uppercase;margin:0;text-wrap:balance}
 p{margin:0}
-.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.gold-text{background:linear-gradient(180deg,var(--gold-hi) 0%,var(--gold) 45%,var(--gold-lo) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink)}
+.gold-text{background:linear-gradient(180deg,#D9A93A 0%,#A87516 50%,#6E4A08 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .red-text{color:var(--red)}
+.dk .gold-text,.bnr .gold-text,.promo .gold-text,footer .gold-text{background-image:linear-gradient(180deg,var(--gold-hi) 0%,var(--gold) 45%,var(--gold-lo) 100%)}
+.blue-text{color:var(--blue)}
 .mute{color:var(--mute)}
-.pending{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-hi);border:1px dashed var(--gold-lo);border-radius:4px;padding:.05em .45em;vertical-align:middle;white-space:nowrap}
+.pending{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);border:1px dashed var(--gold);border-radius:4px;padding:.05em .45em;vertical-align:middle;white-space:nowrap}
 .ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ico.fill{fill:currentColor;stroke:none}
 
@@ -58,29 +68,30 @@ p{margin:0}
 .tb-promo{justify-self:center}
 .tb-links{display:flex;gap:16px}
 .tb-links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--mute);white-space:nowrap}
-.tb-links a:hover{color:var(--gold-hi)}
+.tb-links a:hover{color:var(--gold-ink)}
 .tb-links .ico{width:15px;height:15px}
 .tb-promo{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .tb-promo b{color:var(--bone)}
 .tb-promo .star{color:var(--red)}
 .tb-promo a{color:var(--red);font-weight:700;text-underline-offset:3px}
 .tb-social{display:flex;gap:6px;justify-content:flex-end}
-.tb-social span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--bone);background:rgba(244,239,228,.06);border:1px solid var(--line)}
+.tb-social a{text-decoration:none;transition:background .2s,color .2s;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--bone);background:rgba(244,239,228,.06);border:1px solid var(--line)}
 .tb-social .ico{width:15px;height:15px}
+.tb-social a:hover{background:var(--gold);color:#1A1206}
 
-.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:80;background:rgba(8,9,14,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
-.site-head.scrolled{box-shadow:0 10px 30px -10px rgba(0,0,0,.8)}
+.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:80;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.site-head.scrolled{box-shadow:0 10px 30px -14px rgba(20,21,27,.35)}
 .head-main .wrap{display:flex;align-items:center;gap:20px;min-height:76px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
 .brand img{width:58px;height:auto}
 .brand span{font-family:var(--display);font-weight:900;font-size:1.6rem;letter-spacing:.03em;line-height:.9;white-space:nowrap}
-.brand small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;color:var(--gold);font-weight:500;margin-top:4px}
+.brand small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;color:var(--gold-ink);font-weight:500;margin-top:4px}
 .head-actions{margin-left:auto;display:flex;align-items:center;gap:18px}
 .head-actions .acc{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:.85rem;color:var(--mute)}
-.head-actions .acc:hover{color:var(--gold-hi)}
+.head-actions .acc:hover{color:var(--gold-ink)}
 .head-actions .acc u{text-underline-offset:3px}
 .icon-btn{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);color:var(--bone);background:transparent;text-decoration:none}
-.icon-btn:hover{border-color:var(--gold);color:var(--gold-hi)}
+.icon-btn:hover{border-color:var(--gold-ink);color:var(--gold-ink)}
 .icon-btn .badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font:700 .66rem/18px var(--body);text-align:center;padding-inline:4px}
 
 .head-menu{border-top:1px solid var(--line)}
@@ -89,28 +100,28 @@ p{margin:0}
 .head-menu a{position:relative;display:block;padding:14px 14px;text-decoration:none;font-weight:700;font-size:.86rem;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;color:var(--bone)}
 .head-menu a::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s}
 .head-menu a:hover::after,.head-menu a.active::after{transform:scaleX(1)}
-.head-menu a.active{color:var(--gold-hi)}
+.head-menu a.active{color:var(--gold-ink)}
 
 .head-tools{border-top:1px solid var(--line);background:var(--night)}
 .head-tools .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
 .cat-drop{position:relative}
 .cat-drop summary{list-style:none;display:inline-flex;align-items:center;gap:10px;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 16px;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .cat-drop summary::-webkit-details-marker{display:none}
-.cat-drop[open] summary{border-color:var(--gold)}
-.cat-drop ul{position:absolute;top:calc(100% + 6px);left:0;z-index:5;min-width:260px;list-style:none;margin:0;padding:8px 0;background:var(--panel);border:1px solid var(--gold-lo);border-radius:6px;box-shadow:0 20px 40px -10px rgba(0,0,0,.8)}
+.cat-drop[open] summary{border-color:var(--gold-ink)}
+.cat-drop ul{position:absolute;top:calc(100% + 6px);left:0;z-index:5;min-width:260px;list-style:none;margin:0;padding:8px 0;background:var(--panel);border:1px solid var(--gold-lo);border-radius:6px;box-shadow:0 20px 40px -14px rgba(20,21,27,.3)}
 .cat-drop li a{display:flex;align-items:center;gap:10px;padding:9px 16px;text-decoration:none;font-size:.92rem;color:var(--bone)}
 .cat-drop li a::before{content:"›";color:var(--red);font-weight:700}
-.cat-drop li a:hover{background:var(--panel-2);color:var(--gold-hi)}
+.cat-drop li a:hover{background:var(--panel-2);color:var(--gold-ink)}
 .search{flex:1;display:flex;min-width:0;background:var(--ink);border:1px solid var(--line);border-radius:4px;overflow:hidden}
-.search:focus-within{border-color:var(--gold)}
+.search:focus-within{border-color:var(--gold-ink)}
 .search input{flex:1;min-width:0;background:transparent;border:0;color:var(--bone);font:500 .95rem var(--body);padding:10px 14px}
 .search input:focus{outline:none}
 .search button{background:transparent;border:0;color:var(--bone);padding:0 14px;cursor:pointer}
-.search button:hover{color:var(--gold-hi)}
+.search button:hover{color:var(--gold-ink)}
 .call{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:.85rem;color:var(--mute)}
 .call b{color:var(--red);font-weight:700}
 .cur{font-size:.78rem;font-weight:700;color:var(--mute);border-left:1px solid var(--line);padding-left:14px}
-.search-msg{font-size:.8rem;color:var(--gold-hi);min-height:0}
+.search-msg{font-size:.8rem;color:var(--gold-ink);min-height:0}
 
 @media (max-width:1320px){.tb-links a:last-child{display:none}}
 @media (max-width:1060px){
@@ -148,7 +159,7 @@ p{margin:0}
 .slide .motto em{font-style:normal;color:var(--red)}
 .slide-ctas{display:flex;flex-wrap:wrap;gap:12px}
 .slide-art{position:relative;display:grid;place-items:center;min-width:0}
-.slide-art img.poster{max-height:520px;width:auto;border-radius:8px;box-shadow:0 30px 70px -20px rgba(0,0,0,.9);transform:rotate(2deg)}
+.slide-art img.poster{max-height:520px;width:auto;border-radius:8px;box-shadow:0 30px 60px -22px rgba(20,21,27,.55);transform:rotate(2deg)}
 .slide.on .slide-copy > *{animation:slideIn .8s cubic-bezier(.2,.7,.2,1) both}
 .slide.on .slide-copy > *:nth-child(2){animation-delay:.08s}
 .slide.on .slide-copy > *:nth-child(3){animation-delay:.16s}
@@ -156,22 +167,23 @@ p{margin:0}
 .slide.on .slide-art{animation:artIn 1s cubic-bezier(.2,.7,.2,1) both}
 @keyframes slideIn{from{opacity:0;transform:translateY(26px)}}
 @keyframes artIn{from{opacity:0;transform:translateX(50px) scale(.95)}}
-.s1{background:radial-gradient(60% 60% at 78% 45%,rgba(217,37,45,.38),transparent 70%),radial-gradient(40% 40% at 10% 100%,rgba(226,177,60,.16),transparent 70%),linear-gradient(180deg,#0A0D19,var(--ink))}
-.s2{background:radial-gradient(60% 70% at 80% 40%,rgba(48,72,170,.45),transparent 70%),linear-gradient(180deg,#0B1026,var(--ink))}
-.s3{background:radial-gradient(60% 70% at 80% 40%,rgba(217,37,45,.45),transparent 70%),linear-gradient(180deg,#160A0E,var(--ink))}
-.s4{background:radial-gradient(60% 70% at 80% 40%,rgba(226,177,60,.3),transparent 70%),linear-gradient(180deg,#0D1320,var(--ink))}
+.s1{background:radial-gradient(55% 60% at 78% 45%,rgba(226,177,60,.28),transparent 70%),radial-gradient(40% 40% at 8% 100%,rgba(217,37,45,.08),transparent 70%),linear-gradient(180deg,#FFFDF8,#F7F1E4)}
+.s5{background:radial-gradient(60% 70% at 80% 40%,rgba(217,37,45,.2),transparent 70%),linear-gradient(180deg,#FFFFFF,#F7F2EE)}
+.s2{background:radial-gradient(60% 70% at 80% 40%,rgba(27,63,143,.2),transparent 70%),linear-gradient(180deg,#FFFFFF,#EEF3FC)}
+.s3{background:radial-gradient(60% 70% at 80% 40%,rgba(217,37,45,.16),transparent 70%),radial-gradient(40% 50% at 70% 80%,rgba(226,177,60,.18),transparent 70%),linear-gradient(180deg,#FFFFFF,#FAF4EC)}
+.s4{background:radial-gradient(60% 70% at 80% 40%,rgba(27,63,143,.22),transparent 70%),linear-gradient(180deg,#FFFFFF,#EEF3FC)}
 .seal{position:relative;display:grid;place-items:center;aspect-ratio:1;width:100%;max-width:460px}
-.seal .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(226,177,60,.35)}
-.seal .ring.r2{inset:7%;border-style:dashed;border-color:rgba(226,177,60,.25);animation:spin 60s linear infinite}
+.seal .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(154,107,20,.35)}
+.seal .ring.r2{inset:7%;border-style:dashed;border-color:rgba(154,107,20,.3);animation:spin 60s linear infinite}
 .seal svg{position:absolute;inset:0;animation:spin 40s linear infinite reverse}
-.seal svg text{font-family:var(--mono);font-size:10.5px;letter-spacing:3.2px;fill:var(--gold)}
+.seal svg text{font-family:var(--mono);font-size:10.5px;letter-spacing:3.2px;fill:var(--gold-ink)}
 .seal img{width:68%;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 71%);mask-image:radial-gradient(circle,#000 58%,transparent 71%);filter:drop-shadow(0 20px 50px rgba(226,177,60,.35))}
 @keyframes spin{to{transform:rotate(360deg)}}
-.sl-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(8,9,14,.6);color:var(--bone);cursor:pointer;transition:background .2s,border-color .2s}
-.sl-arrow:hover{background:var(--gold);color:#1A1206;border-color:var(--gold)}
+.sl-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.9);color:var(--bone);cursor:pointer;transition:background .2s,border-color .2s}
+.sl-arrow:hover{background:var(--gold);color:#1A1206;border-color:var(--gold-ink)}
 .sl-prev{left:max(12px,env(safe-area-inset-left,0px))}.sl-next{right:max(12px,env(safe-area-inset-right,0px))}
 .sl-dots{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:8px;z-index:3}
-.sl-dots button{width:10px;height:10px;border-radius:5px;border:0;background:rgba(244,239,228,.3);cursor:pointer;padding:0;transition:width .3s,background .3s}
+.sl-dots button{width:10px;height:10px;border-radius:5px;border:0;background:rgba(20,21,27,.18);cursor:pointer;padding:0;transition:width .3s,background .3s}
 .sl-dots button.on{width:30px;background:var(--gold)}
 @media (max-width:860px){
   .slide .wrap{grid-template-columns:1fr}
@@ -186,7 +198,7 @@ p{margin:0}
 .ticker{background:var(--red);color:#fff;overflow:hidden;border-block:3px solid var(--gold);white-space:nowrap}
 .ticker-track{display:inline-flex;animation:marquee 38s linear infinite;padding-block:10px}
 .ticker span{font-family:var(--display);font-weight:900;font-size:1.35rem;text-transform:uppercase;letter-spacing:.05em;padding-inline:22px}
-.ticker span::after{content:"★";color:var(--gold-hi);margin-left:44px}
+.ticker span::after{content:"★";color:var(--gold-ink);margin-left:44px}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
 /* ====== Secciones ====== */
@@ -202,9 +214,9 @@ p{margin:0}
 /* Explora por récord (como "Comprar por categoría") */
 .cats-row{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
 .catc{display:grid;gap:10px;justify-items:center;text-align:center;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 10px 14px;transition:transform .25s,border-color .25s,background .25s;min-width:0}
-.catc:hover{transform:translateY(-6px);border-color:var(--gold);background:var(--panel-2)}
+.catc:hover{transform:translateY(-6px);border-color:var(--gold-ink);background:var(--panel-2)}
 .catc .ci{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#000;border:2px solid var(--line);display:grid;place-items:center;transition:border-color .25s}
-.catc:hover .ci{border-color:var(--gold)}
+.catc:hover .ci{border-color:var(--gold-ink)}
 .catc .ci img{width:100%;height:100%;object-fit:cover}
 .catc b{font-family:var(--display);font-weight:800;font-size:1.05rem;text-transform:uppercase;line-height:1.05}
 .catc small{font-size:.72rem;color:var(--mute);letter-spacing:.04em}
@@ -213,14 +225,15 @@ p{margin:0}
 
 /* Certificaciones: banner + tarjetas (como banner promo + productos) */
 .shop{display:grid;grid-template-columns:300px 1fr;gap:16px}
-.promo{position:relative;border-radius:8px;overflow:hidden;min-height:420px;display:flex;align-items:flex-end;background:#000}
-.promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
-.promo:hover img{transform:scale(1.05)}
-.promo .pc{position:relative;width:100%;padding:60px 20px 20px;background:linear-gradient(transparent,rgba(8,9,14,.95) 55%);display:grid;gap:10px}
+.promo{position:relative;border-radius:8px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;background:#0B0C12;align-self:start}
+.promo .pimg{overflow:hidden}
+.promo img{width:100%;height:auto;transition:transform .6s}
+.promo:hover img{transform:scale(1.04)}
+.promo .pc{position:relative;width:100%;padding:20px;display:grid;gap:10px;align-content:end}
 .promo h3{font-size:2rem}
 .prods{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .prod{display:grid;grid-template-columns:150px 1fr;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;transition:border-color .25s,transform .25s;min-width:0}
-.prod:hover{border-color:var(--gold);transform:translateY(-4px)}
+.prod:hover{border-color:var(--gold-ink);transform:translateY(-4px)}
 .prod .pi{position:relative;border-radius:6px;overflow:hidden;background:#000;aspect-ratio:3/4}
 .prod .pi img{width:100%;height:100%;object-fit:cover;object-position:top}
 .prod .tag{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font:700 .66rem var(--body);letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:3px}
@@ -237,7 +250,87 @@ p{margin:0}
 .lvl.plata i{background:linear-gradient(135deg,#f4f4f6,#8d909b)}
 .lvl.oro i{background:linear-gradient(135deg,var(--gold-hi),var(--gold-lo))}
 .lvl.platino i{background:linear-gradient(135deg,#e9f1f7,#7aa3bd)}
-@media (max-width:1060px){.shop{grid-template-columns:1fr}.promo{min-height:300px}}
+@media (max-width:1060px){.shop{grid-template-columns:1fr}}
+.cert-groups{display:grid;gap:22px;min-width:0}
+.cg-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cg-head h3{font-size:1.9rem}
+.cg-head p{font-size:.9rem;color:var(--mute);max-width:52ch}
+.prods-3{grid-template-columns:repeat(3,1fr)}
+.prod.np{grid-template-columns:1fr;padding:20px;align-content:start}
+.prod.np .pb{gap:10px}
+.prod .acts2{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.prod.sponsor{border-top:4px solid var(--gold)}
+.prod.sponsor.reg{border-top-color:#9EA3AE}.prod.sponsor.mun{border-top-color:var(--blue)}
+.price.ask{font-size:1.25rem;color:var(--bone)}
+.deliver{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.deliver div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:4px;min-width:0}
+.deliver b{font-family:var(--display);font-weight:800;font-size:1.15rem;text-transform:uppercase;line-height:1.05}
+.deliver span{font-size:.85rem;color:var(--mute)}
+@media (max-width:1060px){.prods-3{grid-template-columns:repeat(3,1fr)}.deliver{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.prods-3{grid-template-columns:1fr}}
+@media (max-width:480px){.deliver{grid-template-columns:1fr}}
+
+/* Diálogo de pago */
+.pay{border:0;border-radius:10px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#fff;color:var(--bone);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.pay::backdrop{background:rgba(10,11,16,.6)}
+.pay-in{padding:24px;display:grid;gap:14px}
+.pay-top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.pay h3{font-size:1.8rem}
+.pay .x{background:none;border:1px solid var(--line);border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:1.1rem;color:var(--bone);flex:none}
+.pay-what{font-weight:600}
+.pay-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pay-list li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.pay-list b{font-family:var(--display);font-weight:800;font-size:1.2rem;text-transform:uppercase}
+.pay-list small{grid-column:1;font-size:.8rem;color:var(--mute)}
+.pay-list .r{grid-row:1/span 2;grid-column:2;justify-self:end}
+.pay-note{font-size:.8rem;color:var(--mute)}
+
+/* Reto 21 */
+.reto{background:linear-gradient(180deg,#fff,#FBF1F1)}
+.reto-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:center}
+.reto-grid > img{border-radius:8px;width:100%;box-shadow:0 30px 60px -26px rgba(20,21,27,.55)}
+.reto-copy{display:grid;gap:18px;min-width:0}
+.reto-copy h2{font-size:clamp(2.6rem,6vw,4.6rem)}
+.reto .eyebrow{color:var(--red)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opt{border:1px solid var(--line);border-radius:8px;padding:16px;background:#fff;display:grid;gap:4px;min-width:0}
+.opt i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--display);font-weight:900;font-size:1.2rem}
+.opt b{font-family:var(--display);font-weight:800;font-size:1.3rem;text-transform:uppercase}
+.opt span{font-size:.85rem;color:var(--mute)}
+@media (max-width:900px){.reto-grid{grid-template-columns:1fr}.reto-grid > img{max-width:420px}}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
+
+/* Alianza internacional */
+.alianza-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+.alianza-grid > img{border-radius:8px;width:100%;box-shadow:0 30px 60px -26px rgba(20,21,27,.55)}
+.ali-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ali-list li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.ali-list li > i{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));color:#1A1206;font-family:var(--display);font-weight:900;font-size:1.2rem}
+.ali-list b{display:block;font-family:var(--display);font-weight:800;font-size:1.25rem;text-transform:uppercase;line-height:1.05}
+.ali-list span{font-size:.9rem;color:var(--mute)}
+@media (max-width:900px){.alianza-grid{grid-template-columns:1fr}}
+
+/* Videos y redes */
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.vid{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;background:var(--panel);transition:transform .25s,border-color .25s;min-width:0}
+.vid:hover{transform:translateY(-4px);border-color:var(--gold)}
+.vid .vt{position:relative;aspect-ratio:16/9;display:grid;place-items:center;color:#fff}
+.vid .vt .ico{width:64px;height:64px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.vid.yt .vt{background:linear-gradient(135deg,#E62117,#8E0C0C)}
+.vid.fb .vt{background:linear-gradient(135deg,#1877F2,#0B3F91)}
+.vid.ig .vt{background:linear-gradient(135deg,#F58529,#DD2A7B 50%,#515BD4)}
+.vid .vb{padding:16px;display:grid;gap:6px;align-content:start}
+.vid .vb b{font-family:var(--display);font-weight:800;font-size:1.35rem;text-transform:uppercase;line-height:1.05}
+.vid .vb span{font-size:.88rem;color:var(--mute)}
+@media (max-width:860px){.vids{grid-template-columns:1fr}}
+
+/* Ranking 21 (próximamente) */
+.ranking{margin-top:clamp(32px,5vw,48px);display:grid;grid-template-columns:auto 1fr auto;gap:clamp(18px,3vw,32px);align-items:center;border-radius:10px;padding:clamp(20px,3vw,32px);background:radial-gradient(60% 120% at 100% 0,rgba(226,177,60,.35),transparent 60%),#0B0C12}
+.ranking .big21{font-family:var(--display);font-weight:900;font-size:clamp(4rem,10vw,7rem);line-height:.8}
+.ranking h3{font-size:clamp(1.7rem,3.4vw,2.6rem)}
+.ranking p{color:var(--mute);max-width:70ch}
+.ranking > div{display:grid;gap:10px;min-width:0}
+@media (max-width:860px){.ranking{grid-template-columns:1fr}}
 @media (max-width:760px){.prods{grid-template-columns:1fr}}
 @media (max-width:420px){.prod{grid-template-columns:1fr}.prod .pi{aspect-ratio:4/3}}
 
@@ -245,7 +338,7 @@ p{margin:0}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .bnr{position:relative;border-radius:8px;overflow:hidden;min-height:300px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:10px;padding:28px;background:#000;border:1px solid var(--line)}
 .bnr.b1{background:radial-gradient(80% 100% at 90% 50%,rgba(217,37,45,.45),transparent 70%),#07080c}
-.bnr.b2{background:radial-gradient(80% 100% at 90% 50%,rgba(40,80,170,.5),transparent 70%),#07080c}
+.bnr.b2{background:radial-gradient(80% 100% at 90% 50%,rgba(120,160,240,.35),transparent 70%),var(--blue-deep);border-color:var(--blue)}
 .bnr,.promo{text-decoration:none;color:var(--bone)}
 .bnr .bc{display:grid;gap:12px;position:relative;z-index:1;min-width:0;justify-items:start}
 .bnr small{font-size:.78rem;color:var(--mute);letter-spacing:.06em}
@@ -260,18 +353,20 @@ p{margin:0}
 .record{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
 .record:nth-child(even) .record-media{order:2}
 .record-media{position:relative;min-width:0}
-.record-media .main{border-radius:8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
-.record-media .badge{position:absolute;width:38%;max-width:180px;right:-14px;bottom:-14px;border-radius:8px;border:3px solid var(--night);background:#000}
+.record-media .main{border-radius:8px;box-shadow:0 30px 60px -24px rgba(20,21,27,.5);width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;background:#000}
+.record-media .main.sq{aspect-ratio:1;object-fit:contain}
+.record-media .main.nat{aspect-ratio:auto}
+.record-media .badge{position:absolute;width:38%;max-width:180px;right:-14px;bottom:-14px;border-radius:8px;border:3px solid #fff;background:#000;box-shadow:0 10px 24px -10px rgba(20,21,27,.45)}
 .record:nth-child(even) .record-media .badge{right:auto;left:-14px}
 .record-copy{display:grid;gap:18px;min-width:0}
-.reg-no{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.reg-no{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;color:var(--gold-ink);text-transform:uppercase}
 .reg-no::before{content:"";width:36px;height:2px;background:var(--gold)}
 .record h3{font-size:clamp(2.4rem,5.4vw,4.2rem)}
 .record .sub{font-family:var(--display);font-weight:800;font-size:1.3rem;text-transform:uppercase;color:var(--red);letter-spacing:.04em}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:6px}
 .facts div{padding:14px 16px;border-right:1px solid var(--line);min-width:0}
 .facts div:last-child{border-right:0}
-.facts b{display:block;font-family:var(--display);font-weight:900;font-size:1.6rem;line-height:1;color:var(--gold-hi)}
+.facts b{display:block;font-family:var(--display);font-weight:900;font-size:1.6rem;line-height:1;color:var(--gold-ink)}
 .facts span{font-size:.76rem;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 .record ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .record li{padding-left:22px;position:relative;color:var(--mute)}
@@ -282,41 +377,41 @@ p{margin:0}
 /* COMBOS: barra lateral + rejilla (como "Productos más vendidos") */
 .combos-wrap{display:grid;grid-template-columns:260px 1fr;gap:16px}
 .side{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;display:grid;gap:14px;align-content:start}
-.side h4{font-size:1.3rem;color:var(--gold-hi)}
+.side h4{font-size:1.3rem;color:var(--gold-ink)}
 .side ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .side li button{width:100%;text-align:left;background:none;border:0;color:var(--mute);font-size:.92rem;padding:6px 0;cursor:pointer;display:flex;gap:10px}
 .side li button::before{content:"›";color:var(--red);font-weight:700}
-.side li button:hover,.side li button.on{color:var(--gold-hi)}
+.side li button:hover,.side li button.on{color:var(--gold-ink)}
 .combo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .ally{display:grid;grid-template-rows:auto 1fr auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:transform .25s,border-color .25s;min-width:0}
-.ally:hover{transform:translateY(-4px);border-color:var(--gold)}
-.ally .ai{display:grid;place-items:center;aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,var(--panel-2),#07080c);font-size:0}
-.ally .ai svg{width:56px;height:56px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.ally:hover{transform:translateY(-4px);border-color:var(--gold-ink)}
+.ally .ai{display:grid;place-items:center;aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,#FFFFFF,#F1E9D8);font-size:0}
+.ally .ai svg{width:56px;height:56px;stroke:var(--gold-ink);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .ally .ab{padding:14px 16px;display:grid;gap:4px}
 .ally .ab small{font-size:.72rem;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
 .ally .ab b{font-family:var(--display);font-weight:800;font-size:1.25rem;text-transform:uppercase;line-height:1.05}
 .ally .ab span{font-size:.85rem;color:var(--mute)}
-.ally a{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#05060A;padding:12px 16px;text-decoration:none;font-weight:700;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;transition:background .2s}
-.ally a:hover{background:var(--red)}
+.ally a{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel-2);border-top:1px solid var(--line);padding:12px 16px;text-decoration:none;font-weight:700;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;transition:background .2s}
+.ally a:hover{background:var(--red);color:#fff}
 .ally[hidden]{display:none}
 .combo-formula{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:clamp(1.1rem,2.2vw,1.45rem);text-transform:uppercase;margin-top:20px}
 .combo-formula span{background:var(--panel);border:1px solid var(--line);padding:.25em .7em;border-radius:4px}
-.combo-formula em{font-style:normal;color:var(--gold)}
+.combo-formula em{font-style:normal;color:var(--gold-ink)}
 @media (max-width:1100px){.combo-grid{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:860px){.combos-wrap{grid-template-columns:1fr}.side ul{display:flex;flex-wrap:wrap;gap:6px}.side li button{border:1px solid var(--line);border-radius:999px;padding:5px 12px}.side li button::before{display:none}.side li button.on{border-color:var(--gold)}}
+@media (max-width:860px){.combos-wrap{grid-template-columns:1fr}.side ul{display:flex;flex-wrap:wrap;gap:6px}.side li button{border:1px solid var(--line);border-radius:999px;padding:5px 12px}.side li button::before{display:none}.side li button.on{border-color:var(--gold-ink)}}
 @media (max-width:640px){.combo-grid{grid-template-columns:repeat(2,1fr)}}
 
 /* Quiénes somos */
 .acronym{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:clamp(40px,6vw,64px)}
 .letter{border:1px solid var(--line);border-radius:8px;background:linear-gradient(180deg,var(--panel),var(--night));padding:18px 8px 16px;text-align:center;display:grid;gap:8px;min-width:0;transition:border-color .3s,transform .3s}
-.letter:hover{border-color:var(--gold);transform:translateY(-6px)}
-.letter b{font-family:var(--display);font-weight:900;font-size:clamp(3.2rem,8vw,6.4rem);line-height:.85;background:linear-gradient(180deg,var(--gold-hi),var(--gold) 50%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.letter:hover{border-color:var(--gold-ink);transform:translateY(-6px)}
+.letter b{font-family:var(--display);font-weight:900;font-size:clamp(3.2rem,8vw,6.4rem);line-height:.85;background:linear-gradient(180deg,#D9A93A,#A87516 50%,#6E4A08);-webkit-background-clip:text;background-clip:text;color:transparent}
 .letter span{font-size:clamp(.6rem,1.1vw,.8rem);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .about{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:start}
 .about-copy{display:grid;gap:18px;min-width:0}
 .about-copy p{color:var(--mute);max-width:62ch}
 .about-copy .big{font-size:clamp(1.1rem,1.9vw,1.4rem);line-height:1.45;color:var(--bone)}
-.about-copy strong{color:var(--gold-hi)}
+.about-copy strong{color:var(--gold-ink)}
 .do-list{display:grid;border-top:1px solid var(--line);margin-top:8px}
 .do-list div{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
 .do-list b{font-family:var(--display);font-weight:900;font-size:1.6rem;text-transform:uppercase;color:var(--red)}
@@ -324,7 +419,7 @@ p{margin:0}
 .team{display:grid;gap:12px;min-width:0}
 .member{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
 .member img,.member .mono{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:2px solid var(--gold)}
-.member .mono{display:grid;place-items:center;font-style:normal;font-family:var(--display);font-weight:900;font-size:1.6rem;color:var(--gold-hi);background:var(--night)}
+.member .mono{display:grid;place-items:center;font-style:normal;font-family:var(--display);font-weight:900;font-size:1.6rem;color:var(--gold-ink);background:var(--night)}
 .member b{display:block;font-family:var(--display);font-weight:800;font-size:1.25rem;text-transform:uppercase;line-height:1.05}
 .member span{font-size:.86rem;color:var(--mute)}
 .lead-member{border-color:var(--gold-lo);background:linear-gradient(90deg,rgba(226,177,60,.12),var(--panel))}
@@ -332,27 +427,29 @@ p{margin:0}
 @media (max-width:520px){.letter span{letter-spacing:0;font-size:.6rem}.do-list div{grid-template-columns:1fr;gap:2px}}
 
 /* Misión */
-.mission{background:radial-gradient(55% 60% at 90% 10%,rgba(217,37,45,.26),transparent 70%),var(--ink)}
+.mission{background:radial-gradient(55% 60% at 90% 10%,rgba(27,63,143,.14),transparent 70%),var(--blue-soft)}
+.mission .eyebrow,.mission .mv .k{color:var(--blue)}
+.mission .value{border-top-color:var(--blue)}
 .mv-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
 .mv{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:clamp(22px,3vw,32px);display:grid;gap:12px;align-content:start;min-width:0}
 .mv p{color:var(--mute)}
-.mv .k{font-family:var(--mono);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.mv-big{grid-row:span 2;background:linear-gradient(160deg,rgba(217,37,45,.22),var(--panel) 55%);border-color:rgba(217,37,45,.45)}
+.mv .k{font-family:var(--mono);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink)}
+.mv-big{grid-row:span 2;background:linear-gradient(160deg,rgba(27,63,143,.14),var(--panel) 55%);border-color:rgba(27,63,143,.35)}
 .mv-big h3{font-size:clamp(1.9rem,4vw,3.2rem)}
 .obj{font-family:var(--display);font-weight:800;font-size:1.3rem;text-transform:uppercase;color:var(--bone)!important;line-height:1.35}
-.obj span{color:var(--gold-hi)}
-.obj b{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--red);color:#fff;font-size:.8em;margin-inline:.2em .1em}
+.obj span{color:var(--gold-ink)}
+.obj b{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--blue);color:#fff;font-size:.8em;margin-inline:.2em .1em}
 .values{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(32px,5vw,48px)}
 .value{border-top:3px solid var(--gold);padding-top:14px;display:grid;gap:6px}
 .value b{font-family:var(--display);font-weight:800;font-size:1.3rem;text-transform:uppercase;line-height:1.05}
 .value span{font-size:.88rem;color:var(--mute)}
-.goal{margin-top:clamp(40px,6vw,64px);display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(24px,4vw,48px);align-items:center;background:var(--night);border:1px solid var(--gold-lo);border-radius:8px;padding:clamp(18px,3vw,30px)}
+.goal{margin-top:clamp(40px,6vw,64px);display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(24px,4vw,48px);align-items:center;background:#fff;border:1px solid rgba(27,63,143,.3);border-radius:8px;padding:clamp(18px,3vw,30px)}
 .goal img{border-radius:6px;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
 .goal > div{display:grid;gap:14px;min-width:0}
 .goal h3{font-size:clamp(1.9rem,3.8vw,3rem)}
 .goal p{color:var(--mute)}
 .programs{display:flex;flex-wrap:wrap;gap:8px}
-.programs span{font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;padding:.45em .9em;border-radius:999px;background:var(--red);color:#fff}
+.programs span{font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;padding:.45em .9em;border-radius:999px;background:var(--blue);color:#fff}
 @media (max-width:900px){.mv-grid{grid-template-columns:1fr}.mv-big{grid-row:auto}.values{grid-template-columns:repeat(2,1fr)}.goal{grid-template-columns:1fr}.goal img{aspect-ratio:4/3}}
 @media (max-width:480px){.values{grid-template-columns:1fr}}
 
@@ -365,22 +462,22 @@ p{margin:0}
 .steps p{color:var(--mute);font-size:.94rem}
 .cats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
 .cat{padding:14px 16px;border:1px solid var(--line);border-radius:8px;min-width:0}
-.cat b{display:block;font-family:var(--display);font-weight:800;font-size:1.25rem;text-transform:uppercase;color:var(--gold-hi)}
+.cat b{display:block;font-family:var(--display);font-weight:800;font-size:1.25rem;text-transform:uppercase;color:var(--gold-ink)}
 .cat span{font-size:.86rem;color:var(--mute)}
 .net-side{display:grid;gap:20px;min-width:0}
-.form{background:var(--ink);border:1px solid var(--gold-lo);border-radius:8px;padding:24px;display:grid;gap:14px}
+.form{background:#fff;border:1px solid var(--line);box-shadow:0 20px 50px -30px rgba(20,21,27,.35);border-radius:8px;padding:24px;display:grid;gap:14px}
 .form h4{font-size:1.8rem}
 .form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .form label{display:grid;gap:6px;font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);min-width:0}
 .form input,.form select,.form textarea{font:500 1rem var(--body);color:var(--bone);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:11px 12px;width:100%}
 .form textarea{resize:vertical}
-.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--gold);outline:none}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--gold-ink);outline:none}
 .form .hint{font-size:.8rem;color:var(--mute)}
-.form .err{color:#ff8a8f;font-size:.85rem}
+.form .err{color:#B3171E;font-size:.85rem}
 .form .err:empty{display:none}
 .net-photo{position:relative;border-radius:8px;overflow:hidden;margin:0}
 .net-photo img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 20%}
-.net-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;background:linear-gradient(transparent,rgba(8,9,14,.92));font-family:var(--display);font-weight:800;font-size:1.35rem;text-transform:uppercase}
+.net-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;background:linear-gradient(transparent,rgba(8,9,14,.92));color:#F4EFE4;font-family:var(--display);font-weight:800;font-size:1.35rem;text-transform:uppercase}
 @media (max-width:900px){.net{grid-template-columns:1fr}}
 @media (max-width:480px){.form .row,.cats{grid-template-columns:1fr}}
 
@@ -392,9 +489,9 @@ p{margin:0}
 .timeline{list-style:none;margin:0;padding:0;position:relative}
 .timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--gold),var(--red));transform-origin:50% 0;transform:scaleY(var(--tl,1))}
 .timeline li{position:relative;padding:0 0 34px 48px;min-width:0}
-.timeline li::before{content:"";position:absolute;left:3px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--gold)}
+.timeline li::before{content:"";position:absolute;left:3px;top:6px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
 .timeline li.now::before{background:var(--gold);box-shadow:0 0 0 6px rgba(226,177,60,.2)}
-.timeline .when{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.timeline .when{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;color:var(--gold-ink);text-transform:uppercase}
 .timeline h4{margin:6px 0 8px;font-size:clamp(1.6rem,3vw,2.2rem)}
 .timeline p{color:var(--mute)}
 @media (max-width:900px){.hist{grid-template-columns:1fr}.hist-aside{position:static}.hist-aside img{aspect-ratio:4/3}}
@@ -407,18 +504,19 @@ p{margin:0}
 .trust b{font-weight:700;font-size:.95rem}
 .trust span{font-size:.82rem;color:var(--mute)}
 .trust span strong{color:var(--red)}
+.trust svg{stroke:var(--gold-ink)}
 @media (max-width:900px){.trust{grid-template-columns:repeat(2,1fr)}.trust div:nth-child(2){border-right:0}.trust div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media (max-width:500px){.trust{grid-template-columns:1fr}.trust div{border-right:0;border-bottom:1px solid var(--line)}.trust div:last-child{border-bottom:0}}
 
 /* Noticias (como "Artículos útiles") */
 .news{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .post{display:grid;grid-template-rows:auto 1fr;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:transform .25s,border-color .25s;min-width:0}
-.post:hover{transform:translateY(-4px);border-color:var(--gold)}
+.post:hover{transform:translateY(-4px);border-color:var(--gold-ink)}
 .post .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
 .post .ph img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
 .post:hover .ph img{transform:scale(1.06)}
 .post .ph .cat-tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font:700 .68rem var(--body);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:3px}
-.post .ph .date{position:absolute;top:12px;right:12px;background:rgba(8,9,14,.85);color:var(--bone);font:600 .7rem var(--mono);letter-spacing:.08em;padding:4px 8px;border-radius:3px}
+.post .ph .date{position:absolute;top:12px;right:12px;background:rgba(8,9,14,.85);color:#F4EFE4;font:600 .7rem var(--mono);letter-spacing:.08em;padding:4px 8px;border-radius:3px}
 .post .pb{padding:18px;display:grid;gap:10px;align-content:start}
 .post h3{font-size:1.5rem;line-height:1}
 .post .by{font-size:.72rem;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
@@ -431,12 +529,14 @@ p{margin:0}
 .contact-info{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}
 .ccard{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:8px;min-width:0}
 .ccard.wide{grid-column:1/-1}
-.ccard .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.ccard .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;color:var(--gold-ink);text-transform:uppercase}
 .ccard .v{font-weight:600;font-size:1.05rem;word-break:break-word}
+.ccard .who{font-size:.86rem;color:var(--mute)}
 .ccard .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .mini{font:600 .76rem var(--body);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:3px;border:1px solid var(--line);background:transparent;color:var(--bone);cursor:pointer;text-decoration:none}
-.mini:hover{border-color:var(--gold);color:var(--gold-hi)}
-.places{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mini:hover{border-color:var(--gold-ink);color:var(--gold-ink)}
+.places{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:1100px){.places{grid-template-columns:1fr 1fr}}
 .places b{display:block;font-family:var(--display);font-weight:800;font-size:1.3rem;text-transform:uppercase}
 .places span{font-size:.86rem;color:var(--mute)}
 @media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
@@ -449,8 +549,8 @@ footer{background:#05060A;border-top:1px solid var(--line)}
 .newsletter p{color:var(--mute);font-size:.88rem;margin-top:6px}
 .nl-form{display:flex;gap:8px;flex-wrap:wrap}
 .nl-form input{flex:1;min-width:180px;font:500 .95rem var(--body);color:var(--bone);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:11px 12px}
-.nl-form input:focus{border-color:var(--gold);outline:none}
-.nl-msg{flex-basis:100%;font-size:.82rem;color:var(--gold-hi)}
+.nl-form input:focus{border-color:var(--gold-ink);outline:none}
+.nl-msg{flex-basis:100%;font-size:.82rem;color:var(--gold-ink)}
 .follow{display:grid;gap:10px;justify-items:start}
 .follow b{font-size:.85rem}
 .follow .tb-social{justify-content:flex-start}
@@ -458,7 +558,7 @@ footer{background:#05060A;border-top:1px solid var(--line)}
 .foot h5{margin:0 0 12px;font:700 .74rem var(--body);letter-spacing:.12em;color:var(--bone);text-transform:uppercase}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
 .foot a{color:var(--mute);text-decoration:none;font-size:.88rem}
-.foot a:hover{color:var(--gold-hi)}
+.foot a:hover{color:var(--gold-ink)}
 .foot .addr{display:grid;gap:6px;font-size:.88rem;color:var(--mute)}
 .foot .addr b{color:var(--red);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
 .foot .about-f{font-size:.88rem;color:var(--mute);text-align:right}
@@ -480,7 +580,7 @@ footer{background:#05060A;border-top:1px solid var(--line)}
   .mob-bar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:84;background:#05060A;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
   .mob-bar a{display:grid;justify-items:center;gap:3px;padding:9px 4px 8px;text-decoration:none;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-right:1px solid var(--line)}
   .mob-bar a:last-child{border-right:0}
-  .mob-bar a:hover,.mob-bar a.active{color:var(--gold-hi)}
+  .mob-bar a:hover,.mob-bar a.active{color:var(--gold-ink)}
   .mob-bar .ico{width:20px;height:20px}
   .wa-float{bottom:calc(76px + env(safe-area-inset-bottom,0px));width:52px;height:52px}
   body{padding-bottom:64px}
@@ -515,12 +615,9 @@ footer{background:#05060A;border-top:1px solid var(--line)}
       <a href="#certificaciones"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Registra tu evento</a>
       <a href="#contacto"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Enviar mensaje</a>
     </div>
-    <p class="tb-promo"><span class="star">★</span><b>Mundial Multicolor · Dic 21–23.</b> <span class="mute">Inscripciones abiertas.</span> <a href="#records">Regístrate</a></p>
-    <div class="tb-social" aria-label="Redes sociales (enlaces por confirmar)">
-      <span title="Facebook"><svg class="ico fill" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></span>
-      <span title="Instagram"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span>
-      <span title="YouTube"><svg class="ico fill" viewBox="0 0 24 24"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.4-1.2.4-3.8.4-3.8s0-2.6-.4-3.8zM10 15V9l5.2 3z"/></svg></span>
-      <span title="TikTok"><svg class="ico fill" viewBox="0 0 24 24"><path d="M16.5 3c.4 2.2 1.8 3.6 4 3.9v3.2a7.6 7.6 0 0 1-4-1.2v6.3A6 6 0 1 1 10.4 9.2v3.3a2.8 2.8 0 1 0 2.9 2.8V3z"/></svg></span>
+    <p class="tb-promo"><span class="star">★</span><b>Reto 21 · Arranca el 21 de diciembre.</b> <span class="mute">Se juega todo el año.</span> <a href="#reto21">Acepta el reto</a></p>
+    <div class="tb-social" aria-label="Redes sociales de la Familia Desafío 21 USA">
+      <a href="https://www.facebook.com/share/1A2xQPNKBX/" target="_blank" rel="noopener" title="Facebook · Familia Desafío 21 USA" aria-label="Facebook"><svg class="ico fill" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a><a href="https://www.instagram.com/familiadesafio21usa" target="_blank" rel="noopener" title="Instagram · @familiadesafio21usa" aria-label="Instagram"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="https://www.youtube.com/@familiadesafio21usa" target="_blank" rel="noopener" title="YouTube · Familia Desafío 21 USA" aria-label="YouTube"><svg class="ico fill" viewBox="0 0 24 24"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.4-1.2.4-3.8.4-3.8s0-2.6-.4-3.8zM10 15V9l5.2 3z"/></svg></a>
     </div>
   </div>
 </div>
@@ -547,6 +644,7 @@ footer{background:#05060A;border-top:1px solid var(--line)}
         <li><a href="#records">Récords</a></li>
         <li><a href="#certificaciones">Certificaciones</a></li>
         <li><a href="#combos">Combos RICNES</a></li>
+        <li><a href="#alianza">Alianza internacional</a></li>
         <li><a href="#corresponsales">Corresponsales</a></li>
         <li><a href="#noticias">Noticias</a></li>
         <li><a href="#contacto">Contacto</a></li>
@@ -558,19 +656,22 @@ footer{background:#05060A;border-top:1px solid var(--line)}
       <details class="cat-drop" id="cat-drop">
         <summary><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Explorar por récord</summary>
         <ul>
+          <li><a href="#reto21">Reto 21 · Todo el año</a></li>
           <li><a href="#togadom">TOGA'DOM · Grados</a></li>
           <li><a href="#rumba">Rumba World Challenge</a></li>
           <li><a href="#mundial">Mundial Multicolor Anual</a></li>
           <li><a href="#certificaciones">Certificaciones</a></li>
           <li><a href="#combos">COMBOS RICNES</a></li>
+          <li><a href="#alianza">Alianza internacional de corresponsales</a></li>
           <li><a href="#corresponsales">Red de corresponsales</a></li>
+          <li><a href="#videos">Videos y ofertas</a></li>
           <li><a href="#mision">Misión y visión</a></li>
           <li><a href="#historia">Nuestra historia</a></li>
         </ul>
       </details>
       <form class="search" id="search" role="search">
         <input id="q" type="search" placeholder="Buscar récords, certificaciones, combos…" aria-label="Buscar en el sitio" list="q-list">
-        <datalist id="q-list"><option value="TOGA'DOM"><option value="Rumba World Challenge"><option value="Mundial Multicolor"><option value="Certificación"><option value="COMBOS RICNES"><option value="Corresponsal"><option value="Fundación"><option value="Misión"><option value="Historia"><option value="Contacto"></datalist>
+        <datalist id="q-list"><option value="Reto 21"><option value="Alianza internacional"><option value="Videos"><option value="TOGA'DOM"><option value="Rumba World Challenge"><option value="Mundial Multicolor"><option value="Certificación"><option value="COMBOS RICNES"><option value="Corresponsal"><option value="Fundación"><option value="Misión"><option value="Historia"><option value="Contacto"></datalist>
         <button type="submit" aria-label="Buscar"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       </form>
       <p class="call">Llámanos: <b>+1 (201) 575-7451</b></p>
@@ -599,10 +700,21 @@ footer{background:#05060A;border-top:1px solid var(--line)}
         </div>
       </div>
     </div>
+    <div class="slide s5" aria-roledescription="diapositiva" aria-hidden="true">
+      <div class="wrap">
+        <div class="slide-copy">
+          <p class="eyebrow" style="color:var(--red)">Desde el 21 de diciembre · Todo el año</p>
+          <h2><span class="red-text">Reto 21</span><span class="sm">Con el balón</span></h2>
+          <p class="lead">Tres maneras de jugarlo: individual, en pareja o en equipo. Cumple el reto y consigue tu membresía de corresponsal RICNES.</p>
+          <div class="slide-ctas"><a class="btn btn-red" href="#reto21">Acepto el reto</a><a class="btn btn-line" href="#alianza">La alianza</a></div>
+        </div>
+        <div class="slide-art"><img class="poster" src="img/reto21.webp" alt="Afiche: regístrate en el Reto RICNES 21"></div>
+      </div>
+    </div>
     <div class="slide s2" aria-roledescription="diapositiva" aria-hidden="true">
       <div class="wrap">
         <div class="slide-copy">
-          <p class="eyebrow">Récord Nº 01 · Graduaciones 2026</p>
+          <p class="eyebrow">Récord Nº 01 · Graduaciones</p>
           <h2><span class="gold-text">TOGA'DOM</span><span class="sm">Festival PROM-GRADO 21</span></h2>
           <p class="lead">Grados 10 + 11 = 21. Los bachilleres lanzan sus togas al cielo en el mismo récord mundial.</p>
           <div class="slide-ctas"><a class="btn btn-gold" href="#togadom">Ver el récord</a><a class="btn btn-line" href="#contacto">Inscribir mi colegio</a></div>
@@ -618,7 +730,7 @@ footer{background:#05060A;border-top:1px solid var(--line)}
           <p class="lead">El récord mundial de bailarines en fiestas patrias, ferias y carnavales. La meta: 21 millones de bailarines en 21 países.</p>
           <div class="slide-ctas"><a class="btn btn-gold" href="#rumba">Ver el récord</a><a class="btn btn-line" href="#combos">Academias aliadas</a></div>
         </div>
-        <div class="slide-art"><img class="poster" src="img/rumba-21.webp" alt="Rumba World Challenge, 21 países"></div>
+        <div class="slide-art"><img class="poster" src="img/rumba.webp" alt="Rumba World Challenge, 21 países"></div>
       </div>
     </div>
     <div class="slide s4" aria-roledescription="diapositiva" aria-hidden="true">
@@ -640,8 +752,8 @@ footer{background:#05060A;border-top:1px solid var(--line)}
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span>Tu huella social en tu tierra natal</span><span>TOGA'DOM</span><span>Rumba World Challenge</span><span>Mundial Multicolor Anual de Ciudades</span><span>21 países</span><span>Desafío 21 USA</span>
-    <span>Tu huella social en tu tierra natal</span><span>TOGA'DOM</span><span>Rumba World Challenge</span><span>Mundial Multicolor Anual de Ciudades</span><span>21 países</span><span>Desafío 21 USA</span>
+    <span>Tu huella social en tu tierra natal</span><span>Reto 21 · desde el 21 de diciembre</span><span>TOGA'DOM</span><span>Rumba World Challenge</span><span>Mundial Multicolor Anual de Ciudades</span><span>21 países</span><span>Desafío 21 USA</span>
+    <span>Tu huella social en tu tierra natal</span><span>Reto 21 · desde el 21 de diciembre</span><span>TOGA'DOM</span><span>Rumba World Challenge</span><span>Mundial Multicolor Anual de Ciudades</span><span>21 países</span><span>Desafío 21 USA</span>
   </div>
 </div>
 
@@ -658,9 +770,28 @@ footer{background:#05060A;border-top:1px solid var(--line)}
       <a class="catc" href="#mundial"><span class="ci"><img src="img/mundial.webp" alt=""></span><b>Mundial</b><small>Multicolor · Dic 21–23</small></a>
       <a class="catc" href="#certificaciones"><span class="ci"><img src="img/certificado.webp" alt=""></span><b>Certificados</b><small>Mundial · Nacional · Regional</small></a>
       <a class="catc" href="#combos"><span class="ci"><img src="img/combos.webp" alt=""></span><b>COMBOS</b><small>El regalo ideal</small></a>
-      <a class="catc" href="#corresponsales"><span class="ci"><img src="img/familia.webp" alt=""></span><b>Desafío 21</b><small>Familia 21USA</small></a>
-      <a class="catc" href="#rumba"><span class="ci"><img src="img/dj.webp" alt=""></span><b>DJ 8/25</b><small>Rumba Mundial</small></a>
+      <a class="catc" href="#reto21"><span class="ci"><img src="img/familia.webp" alt=""></span><b>Reto 21</b><small>Familia Desafío 21USA</small></a>
+      <a class="catc" href="#rumba"><span class="ci"><img src="img/dj.webp" alt=""></span><b>21 DJ's</b><small>Ritmos y shows</small></a>
       <a class="catc" href="#mision"><span class="ci"><img src="img/fundacion-card.webp" alt=""></span><b>Fundación</b><small>Proyecto Primero Patria</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RETO 21 ============ -->
+<section class="sec reto" id="reto21">
+  <div class="wrap reto-grid">
+    <img src="img/reto21.webp" alt="Afiche: regístrate en el Reto RICNES 21, tu mundial" data-anim="left">
+    <div class="reto-copy" data-anim="right">
+      <p class="eyebrow">Familia Desafío 21 USA · Desde el 21 de diciembre</p>
+      <h2>Reto <span class="red-text">21</span></h2>
+      <p class="lead">Arrancamos el 21 de diciembre y el reto se juega durante todo el año. Es con el balón y tiene tres opciones para que los retados consigan su membresía de corresponsal RICNES.</p>
+      <div class="opts" data-stagger>
+        <div class="opt"><i>1</i><b>Individual</b><span>Tú solo contra el reto.</span></div>
+        <div class="opt"><i>2</i><b>Parejas</b><span>Reta a un amigo o familiar.</span></div>
+        <div class="opt"><i>3</i><b>Equipos</b><span>Tu club, tu colegio o tu empresa.</span></div>
+      </div>
+      <p class="mute" style="font-size:.86rem">Reglas y premios de cada opción <span class="pending">Por confirmar</span></p>
+      <div class="slide-ctas"><button class="btn btn-red" type="button" data-wa="Acepto el Reto 21 y quiero mi membresía de corresponsal">Acepto el Reto 21</button><a class="btn btn-line" href="#videos">Ver videos del reto</a></div>
     </div>
   </div>
 </section>
@@ -673,41 +804,60 @@ footer{background:#05060A;border-top:1px solid var(--line)}
       <div class="levels"><span class="lvl plata"><i></i>Plata</span><span class="lvl oro"><i></i>Oro</span><span class="lvl platino"><i></i>Platino</span></div>
     </div>
     <div class="shop">
-      <a class="promo" href="#corresponsales" data-anim="left">
-        <img src="img/corresponsal.webp" alt="Corresponsal RICNES World Records">
+      <a class="promo" href="#alianza" data-anim="left">
+        <span class="pimg"><img src="img/corresponsal.webp" alt="Buscamos corresponsales del celular en el mundo de certificación de récords regionales, nacionales y mundiales"></span>
         <div class="pc">
-          <p class="eyebrow">Se buscan corresponsales</p>
-          <h3>Gana certificando récords en tu ciudad</h3>
-          <span class="link-more">Únete hoy</span>
+          <p class="eyebrow">Única certificación digital</p>
+          <h3>Registro de corresponsal</h3>
+          <p class="mute" style="font-size:.9rem">Te registras desde el celular y recibes tu certificación digital de corresponsal RICNES.</p>
+          <span class="link-more">Quiero ser corresponsal</span>
         </div>
       </a>
-      <div class="prods" data-stagger>
-        <article class="prod">
-          <div class="pi"><img src="img/certificado.webp" alt="Certificado RICNES"><span class="tag">Digital</span></div>
-          <div class="pb"><span class="kind">Certificación</span><h3>Promotor</h3><p>Tu reto o evento registrado y certificado en línea.</p><p class="price">$21<small>USD</small></p><button class="btn btn-red btn-sm" type="button" data-wa="Certificación digital Promotor ($21 USD)">Solicitar</button></div>
-        </article>
-        <article class="prod">
-          <div class="pi"><img src="img/certificado.webp" alt="Certificado RICNES"><span class="tag">Digital</span></div>
-          <div class="pb"><span class="kind">Certificación</span><h3>Protagonista</h3><p>Para quien recauda y registra eventos de su comunidad.</p><p class="price">$121<small>USD</small></p><button class="btn btn-red btn-sm" type="button" data-wa="Certificación digital Protagonista ($121 USD)">Solicitar</button></div>
-        </article>
-        <article class="prod">
-          <div class="pi"><img src="img/certificado.webp" alt="Certificado RICNES"><span class="tag">Digital</span></div>
-          <div class="pb"><span class="kind">Certificación</span><h3>Patrocinador</h3><p>Para marcas y empresas que respaldan el récord.</p><p class="price">$221<small>USD</small></p><button class="btn btn-red btn-sm" type="button" data-wa="Certificación digital Patrocinador ($221 USD)">Solicitar</button></div>
-        </article>
-        <article class="prod">
-          <div class="pi"><img src="img/jorge.webp" alt="Corresponsal certificador"><span class="tag">Presencial</span></div>
-          <div class="pb"><span class="kind">Certificación física</span><h3>En tu evento</h3><p>Un corresponsal certificador asiste a tu evento. Más viáticos.</p><p class="price">$2.121<small>USD</small></p><button class="btn btn-red btn-sm" type="button" data-wa="Certificación física y presencial ($2.121 USD + viáticos)">Solicitar</button></div>
-        </article>
+      <div class="cert-groups">
+        <div>
+          <div class="cg-head"><h3>Participantes</h3><p>Tres categorías para quienes viven el reto. Cada una sube por niveles Plata, Oro y Platino.</p></div>
+          <div class="prods prods-3" data-stagger>
+          <article class="prod np">
+            <div class="pb"><span class="kind">Categoría 1</span><h3>Participante</h3><p>Invitado por 21 días para vivir el reto.</p><p class="price">$1<small>USD · desde</small></p><div class="acts2"><button class="btn btn-gold btn-sm" type="button" data-pay="Certificación Participante">Pagar</button><button class="btn btn-line btn-sm" type="button" data-wa="Certificación Participante">WhatsApp</button></div></div>
+          </article>
+          <article class="prod np">
+            <div class="pb"><span class="kind">Categoría 2</span><h3>Promotor</h3><p>Registra y certifica tu reto o evento.</p><p class="price">$21<small>USD</small></p><div class="acts2"><button class="btn btn-gold btn-sm" type="button" data-pay="Certificación Promotor ($21 USD)">Pagar</button><button class="btn btn-line btn-sm" type="button" data-wa="Certificación Promotor ($21 USD)">WhatsApp</button></div></div>
+          </article>
+          <article class="prod np">
+            <div class="pb"><span class="kind">Categoría 3</span><h3>Protagonista</h3><p>Recauda y registra los eventos de tu comunidad.</p><p class="price">$121<small>USD</small></p><div class="acts2"><button class="btn btn-gold btn-sm" type="button" data-pay="Certificación Protagonista ($121 USD)">Pagar</button><button class="btn btn-line btn-sm" type="button" data-wa="Certificación Protagonista ($121 USD)">WhatsApp</button></div></div>
+          </article>
+          </div>
+        </div>
+        <div>
+          <div class="cg-head"><h3>Patrocinadores</h3><p>Van aparte. Tres alcances para marcas, empresas e instituciones que respaldan los récords.</p></div>
+          <div class="prods prods-3" data-stagger>
+          <article class="prod np sponsor reg">
+            <div class="pb"><span class="kind">Patrocinador</span><h3>Regional</h3><p>Tu marca en los récords de tu región.</p><p class="price ask">Cotizar <span class="pending">Por confirmar</span></p><div class="acts2"><button class="btn btn-gold btn-sm" type="button" data-pay="Patrocinio Regional">Pagar</button><button class="btn btn-line btn-sm" type="button" data-wa="Patrocinio Regional">WhatsApp</button></div></div>
+          </article>
+          <article class="prod np sponsor">
+            <div class="pb"><span class="kind">Patrocinador</span><h3>Nacional</h3><p>Tu marca en los récords de todo el país.</p><p class="price ask">Cotizar <span class="pending">Por confirmar</span></p><div class="acts2"><button class="btn btn-gold btn-sm" type="button" data-pay="Patrocinio Nacional">Pagar</button><button class="btn btn-line btn-sm" type="button" data-wa="Patrocinio Nacional">WhatsApp</button></div></div>
+          </article>
+          <article class="prod np sponsor mun">
+            <div class="pb"><span class="kind">Patrocinador</span><h3>Mundial</h3><p>Tu marca en la simultánea mundial de ciudades.</p><p class="price ask">Cotizar <span class="pending">Por confirmar</span></p><div class="acts2"><button class="btn btn-gold btn-sm" type="button" data-pay="Patrocinio Mundial">Pagar</button><button class="btn btn-line btn-sm" type="button" data-wa="Patrocinio Mundial">WhatsApp</button></div></div>
+          </article>
+          </div>
+        </div>
       </div>
     </div>
-    <p class="mute" style="margin-top:14px;font-size:.84rem">Valores de referencia del Manual 2026, o su equivalente en la moneda de tu país. <span class="pending">Por confirmar</span></p>
+    <div class="deliver" data-stagger>
+      <div><b>Física</b><span>Todas las certificaciones son físicas, salvo el registro de corresponsal. En algunos casos se envían por correo.</span></div>
+      <div><b>Juez corresponsal</b><span>Un juez corresponsal RICNES va a certificar tu récord. Sus viáticos van siempre patrocinados.</span></div>
+      <div><b>Plata · Oro · Platino</b><span>Tres niveles de ascenso en cada sector para ganar bonificaciones, honores e invitaciones.</span></div>
+      <div><b>Premios anuales</b><span>Certificaciones para los premios anuales de la Fundación Proyecto Primero Patria.</span></div>
+    </div>
+    <p class="mute" style="margin-top:14px;font-size:.84rem">Valores de referencia del Manual 2026, o su equivalente en la moneda de tu país. Pago en línea con PayPal, Wompi, Zelle o Nequi. <span class="pending">Precios por confirmar</span></p>
   </div>
 </section>
 
 <!-- ============ BANNERS DOBLES ============ -->
 <section class="sec" style="padding-bottom:0">
   <div class="wrap duo">
-    <a class="bnr b1" href="#corresponsales" data-anim="left">
+    <a class="bnr b1" href="#reto21" data-anim="left">
       <div class="bc"><small>Familia Desafío 21USA</small><h3>El reto mundial del siglo 21</h3><span class="btn btn-line btn-sm">Acepto el reto »</span></div>
       <img src="img/familia.webp" alt="Logo Familia Desafío 21 USA">
     </a>
@@ -728,29 +878,29 @@ footer{background:#05060A;border-top:1px solid var(--line)}
     </div>
     <div class="records">
       <article class="record" id="togadom">
-        <div class="record-media"><img class="main" src="img/togadom-flyer.webp" alt="Afiche TOGA'DOM: mi grado en el récord RICNES mundial"><img class="badge" src="img/togadom.webp" alt="Logo TOGA'DOM"></div>
+        <div class="record-media"><img class="main nat" src="img/togadom-flyer.webp" alt="Afiche TOGA'DOM: registra grados 10 + 11 = 21 en el RICNES World Records 21 USA"><img class="badge" src="img/togadom.webp" alt="Logo TOGA'DOM"></div>
         <div class="record-copy">
           <p class="reg-no">Récord Nº 01 · Graduaciones</p>
           <h3 class="gold-text">TOGA'DOM</h3>
           <p class="sub">Festival Mundial Estudiantil PROM-GRADO 21</p>
           <p class="lead">Grados 10 + 11 = 21. Los bachilleres lanzan sus togas al cielo en el mismo récord mundial, y los grados 10 reciben la bandera para continuar la misión el año siguiente.</p>
-          <div class="facts"><div><b>10+11</b><span>Grados participantes</span></div><div><b>2026</b><span>Primera edición, Quindío</span></div><div><b>1</b><span>Comité por colegio</span></div></div>
+          <div class="facts"><div><b>10+11</b><span>Grados participantes</span></div><div><b>Pronto</b><span>Nueva fecha por anunciar</span></div><div><b>1</b><span>Comité por colegio</span></div></div>
           <ul><li>Personeros y representantes de grados 10 y 11 conforman el comité de cada colegio.</li><li>Los recursos se destinan a la primera sede educativa TIC-IA en Armenia.</li><li>Incluye registro de eventos sociales, institucionales, fiestas patrias y escenarios.</li></ul>
         </div>
       </article>
       <article class="record" id="rumba">
-        <div class="record-media"><img class="main" src="img/rumba-21.webp" alt="Rumba World Challenge: 21 millones de bailarines, 21 países"><img class="badge" src="img/dj.webp" alt="Logo 8/25 DJ Rumba Mundial"></div>
+        <div class="record-media"><img class="main sq" src="img/rumba.webp" alt="Rumba World Challenge: 21 millones de bailarines, 21 países"><img class="badge" src="img/dj.webp" alt="Logo 21 DJ's: ritmos, fiestas patrias y shows, DJ Rumba Mundial"></div>
         <div class="record-copy">
           <p class="reg-no">Récord Nº 02 · Baile popular</p>
           <h3 class="gold-text">Rumba World Challenge</h3>
           <p class="sub">El récord mundial de bailarines</p>
           <p class="lead">Aficionados, avanzados y profesionales bailan en fiestas patrias, ferias y carnavales. El récord es la suma de todos los escenarios y eventos registrados.</p>
-          <div class="facts"><div><b>21M</b><span>Bailarines, la meta</span></div><div><b>21</b><span>Países</span></div><div><b>8/25</b><span>DJ's Rumba Mundial</span></div></div>
-          <ul><li>Categorías regional, nacional y mundial.</li><li>8/25: shows de DJ en simultánea de ciudades en homenaje a la economía informal.</li><li>Academias aliadas como Latin Dance House, Bergenfield NJ.</li></ul>
+          <div class="facts"><div><b>21M</b><span>Bailarines, la meta</span></div><div><b>21</b><span>Países</span></div><div><b>21</b><span>DJ's Rumba Mundial</span></div></div>
+          <ul><li>Categorías regional, nacional y mundial.</li><li>21 DJ's: ritmos, fiestas patrias y shows en simultánea de ciudades, en homenaje a la economía informal.</li><li>Academias aliadas como Latin Dance House, Bergenfield NJ.</li></ul>
         </div>
       </article>
       <article class="record" id="mundial">
-        <div class="record-media"><img class="main" src="img/alianza-flyer.webp" alt="Afiche del récord mundial 2026: Ponte la camiseta, diciembre 21, 22 y 23"><img class="badge" src="img/mundial.webp" alt="Logo Simultánea Mundial Anual RICNES 21 USA de Ciudades"></div>
+        <div class="record-media"><img class="main" src="img/alianza-flyer.webp" alt="Afiche del récord mundial 2026: Ponte la camiseta, diciembre 21, 22 y 23"><img class="badge" src="img/mundial.webp" alt="Logo Récords Deportivos: simultánea mundial anual RICNES 21 USA de ciudades"></div>
         <div class="record-copy">
           <p class="reg-no">Récord Nº 03 · Deportes</p>
           <h3 class="gold-text">Mundial Multicolor Anual</h3>
@@ -789,7 +939,7 @@ footer{background:#05060A;border-top:1px solid var(--line)}
         <div class="combo-grid" id="ally-grid" data-stagger>
           <article class="ally" data-c="comida"><div class="ai"><svg viewBox="0 0 48 48"><path d="M8 40h32M10 40V26h28v14M14 26v-6h20v6M24 20v-6M24 10c-2 0-2-4 0-4s2 4 0 4"/></svg></div><div class="ab"><small>Comida</small><b>Pastelerías</b><span>Tu torta del combo.</span></div><a href="#contacto">Ser aliado <span>»</span></a></article>
           <article class="ally" data-c="comida"><div class="ai"><svg viewBox="0 0 48 48"><path d="M14 6v14a4 4 0 0 0 8 0V6M18 6v36M34 6c-4 2-6 8-6 14h6v22"/></svg></div><div class="ab"><small>Comida</small><b>Restaurantes y chefs</b><span>Alimentos, bebidas y meseros.</span></div><a href="#contacto">Ser aliado <span>»</span></a></article>
-          <article class="ally" data-c="show"><div class="ai"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="4"/><path d="M36 8l4-4M40 4v8"/></svg></div><div class="ab"><small>Música</small><b>DJ's</b><span>8/25 DJ Rumba Mundial.</span></div><a href="#contacto">Ser aliado <span>»</span></a></article>
+          <article class="ally" data-c="show"><div class="ai"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="4"/><path d="M36 8l4-4M40 4v8"/></svg></div><div class="ab"><small>Música</small><b>DJ's</b><span>21 DJ's · DJ Rumba Mundial.</span></div><a href="#contacto">Ser aliado <span>»</span></a></article>
           <article class="ally" data-c="show"><div class="ai"><svg viewBox="0 0 48 48"><circle cx="20" cy="8" r="4"/><path d="M20 12l-4 14 8 4 2 12M16 26l-6 8M26 18l10-4M22 20l8 8"/></svg></div><div class="ab"><small>Show</small><b>Academias de baile</b><span>Coreografías para tu evento.</span></div><a href="#contacto">Ser aliado <span>»</span></a></article>
           <article class="ally" data-c="show"><div class="ai"><svg viewBox="0 0 48 48"><path d="M10 40l14-28 14 28zM24 12V6M18 28h12"/></svg></div><div class="ab"><small>Show</small><b>Magos y artistas</b><span>Recreacionistas y presentadores.</span></div><a href="#contacto">Ser aliado <span>»</span></a></article>
           <article class="ally" data-c="imagen"><div class="ai"><svg viewBox="0 0 48 48"><circle cx="14" cy="34" r="6"/><circle cx="34" cy="34" r="6"/><path d="M18 30L34 6M30 30L14 6"/></svg></div><div class="ab"><small>Imagen</small><b>Salones de belleza</b><span>Estilistas para el gran día.</span></div><a href="#contacto">Ser aliado <span>»</span></a></article>
@@ -800,7 +950,7 @@ footer{background:#05060A;border-top:1px solid var(--line)}
           <article class="ally" data-c="media"><div class="ai"><svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="24" rx="3"/><circle cx="24" cy="26" r="7"/><path d="M16 14l3-6h10l3 6"/></svg></div><div class="ab"><small>Medios</small><b>Fotógrafos y videoclips</b><span>Tu videoclip del combo.</span></div><a href="#contacto">Ser aliado <span>»</span></a></article>
           <article class="ally" data-c="inst"><div class="ai"><svg viewBox="0 0 48 48"><path d="M6 42h36M8 18h32L24 6zM12 18v20M20 18v20M28 18v20M36 18v20"/></svg></div><div class="ab"><small>Instituciones</small><b>Alcaldías y colegios</b><span>Fiestas patrias y grados.</span></div><a href="#contacto">Ser aliado <span>»</span></a></article>
         </div>
-        <div class="combo-formula"><span>Tu torta</span><em>+</em><span>Tu membresía</span><em>+</em><span>Tu videoclip</span><em>=</em><span style="border-color:var(--gold);color:var(--gold-hi)">Tu COMBO RICNES</span></div>
+        <div class="combo-formula"><span>Tu torta</span><em>+</em><span>Tu membresía</span><em>+</em><span>Tu videoclip</span><em>=</em><span style="border-color:var(--gold-ink);color:var(--gold-ink)">Tu COMBO RICNES</span></div>
       </div>
     </div>
   </div>
@@ -834,7 +984,8 @@ footer{background:#05060A;border-top:1px solid var(--line)}
       </div>
       <div class="team" data-stagger>
         <article class="member lead-member"><img src="img/jorge.webp" alt="Jorge Palacio Sandoval"><div><b>Jorge Palacio Sandoval</b><span>Presidente fundador. Líder de la Familia Desafío 21USA y del sector de la economía informal.</span></div></article>
-        <article class="member"><i class="mono" aria-hidden="true">KH</i><div><b>Katherin Hernández</b><span>Directora de capítulos y planes padrinos, Fundación Proyecto Primero Patria.</span></div></article>
+        <article class="member"><i class="mono" aria-hidden="true">KH</i><div><b>Katherine Hernández Quintero</b><span>Directora de capítulos y planes padrinos, Fundación Proyecto Primero Patria. Contacto en Bogotá, Colombia.</span></div></article>
+        <article class="member"><i class="mono" aria-hidden="true">JG</i><div><b>Juan David Gaitán Palacio</b><span>Contacto RICNES en Colombia. Villavicencio, Meta.</span></div></article>
         <article class="member"><i class="mono" aria-hidden="true">AP</i><div><b>Ashlley Palacio</b><span>Directora de la academia Latin Dance House, Bergenfield NJ.</span></div></article>
       </div>
     </div>
@@ -875,6 +1026,26 @@ footer{background:#05060A;border-top:1px solid var(--line)}
   </div>
 </section>
 
+<!-- ============ ALIANZA INTERNACIONAL ============ -->
+<section class="sec" id="alianza">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Alianza internacional de corresponsales</p>
+      <h2>Impacto social <span class="gold-text">en tu país</span></h2>
+      <p class="lead">Certificamos en la alianza tus retos y récords con impacto social. Cada corresponsal trabaja en su propio país, y lo que se registra allí se queda generando impacto social en su comunidad. <span class="pending">Texto por confirmar</span></p>
+    </div>
+    <div class="alianza-grid">
+      <img src="img/yo-soy-corresponsal.webp" alt="Yo soy corresponsal RICNES: certificamos en la alianza tus retos y récords con impacto social" data-anim="left">
+      <ul class="ali-list" data-stagger>
+        <li><i>1</i><div><b>Regístrate desde el celular</b><span>El registro de corresponsal es la única certificación digital. Solo necesitas tu celular.</span></div></li>
+        <li><i>2</i><div><b>Certifica en tu ciudad</b><span>Registra los eventos, retos y récords de tu entorno: regionales, nacionales y mundiales.</span></div></li>
+        <li><i>3</i><div><b>Genera impacto en tu país</b><span>Tus registros alimentan los capítulos y planes padrinos de la Fundación Proyecto Primero Patria en tu país.</span></div></li>
+        <li><i>4</i><div><b>Asciende</b><span>Plata, Oro y Platino. El nivel más alto recibe la investidura de Juez Certificador.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- ============ CORRESPONSALES ============ -->
 <section class="sec sec-night" id="corresponsales">
   <div class="wrap">
@@ -894,12 +1065,12 @@ footer{background:#05060A;border-top:1px solid var(--line)}
           <div class="cat"><b>Participante</b><span>Invitado por 21 días. Aporte desde $1.</span></div>
           <div class="cat"><b>Promotor</b><span>$21, o gratis al ganar un Desafío 21 USA.</span></div>
           <div class="cat"><b>Protagonista</b><span>Recauda registros para un plan padrino o capítulo.</span></div>
-          <div class="cat"><b>Patrocinador</b><span>Regional, nacional o internacional, con tu marca.</span></div>
+          <div class="cat"><b>Patrocinador</b><span>Aparte: regional, nacional o mundial, con tu marca.</span></div>
         </div>
-        <p class="mute" style="margin-top:14px;font-size:.9rem">El nivel más alto: Corresponsal Platino con investidura de <strong style="color:var(--bone)">Juez Certificador</strong>.</p>
+        <p class="mute" style="margin-top:14px;font-size:.9rem">Niveles de ascenso: Plata, Oro y Platino. El nivel más alto: Corresponsal Platino con investidura de <strong style="color:var(--bone)">Juez Certificador</strong>.</p>
       </div>
       <div class="net-side">
-        <figure class="net-photo" data-anim="zoom"><img src="img/corresponsal.webp" alt="Corresponsal RICNES World Records"><figcaption>Yo soy corresponsal RICNES</figcaption></figure>
+        <figure class="net-photo" data-anim="zoom"><img src="img/corresponsal.webp" alt="Buscamos corresponsales del celular: yo soy corresponsal RICNES"></figure>
         <form class="form" id="join" novalidate data-anim="up">
           <h4>Inscríbete como corresponsal</h4>
           <div class="row">
@@ -910,7 +1081,7 @@ footer{background:#05060A;border-top:1px solid var(--line)}
             <label for="f-city">Ciudad natal<input id="f-city" name="city" autocomplete="address-level2" required></label>
             <label for="f-country">País<input id="f-country" name="country" autocomplete="country-name" required></label>
           </div>
-          <label for="f-reto">Récord de interés<select id="f-reto" name="reto"><option>TOGA'DOM · Grados</option><option>Rumba World Challenge</option><option>Mundial Multicolor · Dic 21–23</option><option>Certificar mi evento</option><option>COMBOS RICNES · Ser aliado</option></select></label>
+          <label for="f-reto">Récord de interés<select id="f-reto" name="reto"><option>Reto 21 · Todo el año</option><option>TOGA'DOM · Grados</option><option>Rumba World Challenge</option><option>Mundial Multicolor · Dic 21–23</option><option>Certificar mi evento</option><option>COMBOS RICNES · Ser aliado</option></select></label>
           <p class="err" id="f-err" role="alert"></p>
           <button class="btn btn-red" type="submit">Enviar por WhatsApp</button>
           <p class="hint">Se abre WhatsApp con tu mensaje listo para enviar al +1 (201) 575-7451.</p>
@@ -933,12 +1104,13 @@ footer{background:#05060A;border-top:1px solid var(--line)}
         <p><strong style="color:var(--bone)">Jorge Palacio «Bacanería Show»</strong>, el limpiabotas reportero de New York: líder de la economía informal, de la Familia Desafío 21USA y de la Fundación Proyecto Primero Patria.</p>
       </aside>
       <ol class="timeline">
+        <li><p class="when">12 de octubre de 1998 · Armenia, Pereira y Manizales</p><h4>Nace NOTIEVENTOS</h4><p>En el Eje Cafetero nace NOTIEVENTOS para contar y celebrar los eventos locales de Armenia, Pereira y Manizales. De esa época se destacan los álbumes de láminas coleccionables de Armenia y Santa Rosa de Cabal.</p></li>
         <li><p class="when">25 de enero de 1999 · Armenia, Quindío</p><h4>El terremoto y la partida</h4><p>Tras el terremoto del Eje Cafetero, Jorge Palacio emigra con su familia a Estados Unidos. La tierra natal se vuelve la razón de todo lo que viene después.</p></li>
-        <li><p class="when">New York · Las calles</p><h4>NOTIEVENTOS</h4><p>Desde la economía informal nace una red para contar y celebrar los eventos de la comunidad latina: cumpleaños, aniversarios, ferias y fiestas patrias. <span class="pending">Fecha por confirmar</span></p></li>
+        <li><p class="when">New York · Las calles</p><h4>NOTIEVENTOS en Estados Unidos</h4><p>Desde la economía informal, la red sigue contando y celebrando los eventos de la comunidad latina: cumpleaños, aniversarios, ferias y fiestas patrias.</p></li>
         <li><p class="when">21 de enero de 2021 · New Jersey</p><h4>Nace el Desafío 21 USA</h4><p>El reto del siglo 21: canalizar la energía de los retos en redes hacia el deporte, la cultura y la ayuda social, con 21 niveles para todas las edades.</p></li>
         <li><p class="when">Corporación registrada en New Jersey</p><h4>RIC NOTIEVENTOS</h4><p>Red Internacional de Corresponsales en Noticias de Eventos Solidarios. Membresías, alianzas con la industria de eventos y certificación de corresponsales.</p></li>
         <li><p class="when">Hace 3 años · North Bergen NJ → Bogotá</p><h4>Fundación Proyecto Primero Patria</h4><p>Nace el programa «Sembrando 21 semillas sociales por el mundo», con su primer capítulo en Bogotá, Colombia.</p></li>
-        <li class="now"><p class="when">2026 · Hoy</p><h4 class="gold-text">RICNES World Records</h4><p>Se lanza la alianza internacional e invitamos a las autoridades del Quindío a la apertura del primer TOGA'DOM con la promoción 2026. La meta: la primera sede educativa TIC-IA en Armenia.</p></li>
+        <li class="now"><p class="when">2026 · Hoy</p><h4 class="gold-text">RICNES World Records</h4><p>Se lanza la alianza internacional de corresponsales. El 21 de diciembre arranca el Reto 21, que se juega durante todo el año. La meta: la primera sede educativa TIC-IA en Armenia.</p></li>
       </ol>
     </div>
   </div>
@@ -956,6 +1128,20 @@ footer{background:#05060A;border-top:1px solid var(--line)}
   </div>
 </section>
 
+<!-- ============ VIDEOS Y OFERTAS ============ -->
+<section class="sec" id="videos">
+  <div class="wrap">
+    <div class="sec-title">
+      <div><h2>Videos y ofertas</h2><p>Videos promocionales de los retos y ofertas COMBOS RICNES en las redes de la Familia Desafío 21 USA, la protagonista de todos los retos de ciudades. <span class="pending">Videos por enviar</span></p></div>
+    </div>
+    <div class="vids" data-stagger>
+      <a class="vid yt" href="https://www.youtube.com/@familiadesafio21usa" target="_blank" rel="noopener"><span class="vt"><svg class="ico fill" viewBox="0 0 24 24"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.4-1.2.4-3.8.4-3.8s0-2.6-.4-3.8zM10 15V9l5.2 3z"/></svg></span><span class="vb"><b>YouTube</b><span>Familia Desafío 21 USA · videos de los retos y récords.</span><span class="link-more">Ver canal</span></span></a>
+      <a class="vid fb" href="https://www.facebook.com/share/1A2xQPNKBX/" target="_blank" rel="noopener"><span class="vt"><svg class="ico fill" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></span><span class="vb"><b>Facebook</b><span>Familia Desafío 21 USA · transmisiones y eventos.</span><span class="link-more">Ver página</span></span></a>
+      <a class="vid ig" href="https://www.instagram.com/familiadesafio21usa" target="_blank" rel="noopener"><span class="vt"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span><span class="vb"><b>Instagram</b><span>@familiadesafio21usa · reels, retos y ofertas.</span><span class="link-more">Ver perfil</span></span></a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ NOTICIAS ============ -->
 <section class="sec" id="noticias">
   <div class="wrap">
@@ -969,13 +1155,22 @@ footer{background:#05060A;border-top:1px solid var(--line)}
         <div class="pb"><p class="by">Por Familia Desafío 21USA</p><h3>Comunicado #021: invitación al Quindío</h3><p>Invitamos al gobernador y a los alcaldes del Quindío a la apertura del TOGA'DOM de graduación de los grados 11 y a la entrega de la bandera a los grados 10.</p></div>
       </article>
       <article class="post">
-        <div class="ph"><img src="img/togadom-flyer.webp" alt="TOGA'DOM, mi grado en el récord RICNES mundial"><span class="cat-tag">Récords</span><span class="date">GRADOS 2026</span></div>
-        <div class="pb"><p class="by">Por RICNES World Records</p><h3>Primer TOGA'DOM con la promoción 2026</h3><p>Los bachilleres 2026 del Quindío son los protagonistas del primer récord mundial RICNES. Personeros y representantes conforman el comité de cada colegio.</p></div>
+        <div class="ph"><img src="img/togadom-flyer.webp" alt="TOGA'DOM: registra grados 10 + 11 = 21"><span class="cat-tag">Récords</span><span class="date">PRÓXIMAMENTE</span></div>
+        <div class="pb"><p class="by">Por RICNES World Records</p><h3>TOGA'DOM: inscribe a tu colegio</h3><p>Los bachilleres de grados 10 y 11 son los protagonistas del récord mundial estudiantil RICNES. Personeros y representantes conforman el comité de cada colegio. Nueva fecha por anunciar.</p></div>
       </article>
       <article class="post">
-        <div class="ph"><img src="img/alcancia.webp" alt="3 retos RICNES 21 USA de impacto social"><span class="cat-tag">Fundación</span><span class="date">PROGRAMA PROPINAS</span></div>
+        <div class="ph"><img src="img/alcancia.webp" style="object-position:center 70%" alt="3 retos RICNES 21 USA de impacto social"><span class="cat-tag">Fundación</span><span class="date">PROGRAMA PROPINAS</span></div>
         <div class="pb"><p class="by">Por Fundación Proyecto Primero Patria</p><h3>Echa tus monedas en una alcancía</h3><p>El reto RICNES 21USA de impacto social: completa tus $21, deposítalos al corresponsal que te invitó y reclama a tu retador tu certificación.</p></div>
       </article>
+    </div>
+    <div class="ranking dk" data-anim="up">
+      <span class="big21 gold-text">21</span>
+      <div>
+        <p class="eyebrow">Próximamente</p>
+        <h3>Ranking 21 de personalidades</h3>
+        <p>Deportistas, artistas, autoridades y figuras reconocidas por su impacto social, en categorías regional, nacional y mundial. Ellos firmarán, como un autógrafo, el certificado de cada récord cumplido.</p>
+      </div>
+      <a class="btn btn-gold btn-sm" href="#contacto">Postular a alguien</a>
     </div>
   </div>
 </section>
@@ -990,16 +1185,18 @@ footer{background:#05060A;border-top:1px solid var(--line)}
     </div>
     <div class="contact-grid">
       <div class="contact-info" data-stagger>
-        <div class="ccard"><span class="k">WhatsApp · Estados Unidos</span><span class="v" id="c-wa">+1 (201) 575-7451</span><div class="acts"><a class="mini" href="https://wa.me/12015757451" target="_blank" rel="noopener">Abrir chat</a><button class="mini" data-copy="c-wa" type="button">Copiar</button></div></div>
-        <div class="ccard"><span class="k">WhatsApp · Colombia</span><span class="v">+57 314 334 2241<br>+57 310 687 8665</span><div class="acts"><a class="mini" href="https://wa.me/573143342241" target="_blank" rel="noopener">Chat 1</a><a class="mini" href="https://wa.me/573106878665" target="_blank" rel="noopener">Chat 2</a></div></div>
+        <div class="ccard"><span class="k">WhatsApp · Estados Unidos</span><span class="v" id="c-wa">+1 (201) 575-7451</span><span class="who">Jorge Palacio · New Jersey</span><div class="acts"><a class="mini" href="https://wa.me/12015757451" target="_blank" rel="noopener">Abrir chat</a><button class="mini" data-copy="c-wa" type="button">Copiar</button></div></div>
+        <div class="ccard"><span class="k">WhatsApp · Bogotá, Colombia</span><span class="v" id="c-wa2">+57 310 687 8665</span><span class="who">Katherine Hernández Quintero</span><div class="acts"><a class="mini" href="https://wa.me/573106878665" target="_blank" rel="noopener">Abrir chat</a><button class="mini" data-copy="c-wa2" type="button">Copiar</button></div></div>
+        <div class="ccard"><span class="k">WhatsApp · Villavicencio, Colombia</span><span class="v" id="c-wa3">+57 314 334 2241</span><span class="who">Juan David Gaitán Palacio · Meta</span><div class="acts"><a class="mini" href="https://wa.me/573143342241" target="_blank" rel="noopener">Abrir chat</a><button class="mini" data-copy="c-wa3" type="button">Copiar</button></div></div>
         <div class="ccard"><span class="k">Correo RICNES</span><span class="v" id="c-mail">ricnesworldrecords@gmail.com</span><div class="acts"><button class="mini" data-copy="c-mail" type="button">Copiar</button></div></div>
         <div class="ccard"><span class="k">Correo Familia Desafío 21USA</span><span class="v" id="c-mail2">desafio21usa@gmail.com</span><div class="acts"><button class="mini" data-copy="c-mail2" type="button">Copiar</button></div></div>
-        <div class="ccard wide"><span class="k">Dónde estamos</span><div class="places"><div><b>New Jersey, USA</b><span>Sede de RIC NOTIEVENTOS y la Familia Desafío 21USA</span></div><div><b>Armenia, Quindío</b><span>Primer TOGA'DOM y futura sede educativa TIC-IA</span></div></div></div>
+        <div class="ccard wide"><span class="k">Redes · Familia Desafío 21 USA</span><div class="acts"><a class="mini" href="https://www.facebook.com/share/1A2xQPNKBX/" target="_blank" rel="noopener">Facebook</a><a class="mini" href="https://www.instagram.com/familiadesafio21usa" target="_blank" rel="noopener">Instagram</a><a class="mini" href="https://www.youtube.com/@familiadesafio21usa" target="_blank" rel="noopener">YouTube</a></div></div>
+        <div class="ccard wide"><span class="k">Dónde estamos</span><div class="places"><div><b>New Jersey, USA</b><span>Sede de RIC NOTIEVENTOS y la Familia Desafío 21USA</span></div><div><b>Bogotá, Colombia</b><span>Capítulos y planes padrinos de la Fundación</span></div><div><b>Villavicencio, Meta</b><span>Contacto RICNES en Colombia</span></div><div><b>Armenia, Quindío</b><span>Futura sede educativa TIC-IA</span></div></div></div>
       </div>
       <form class="form" id="contact-form" novalidate data-anim="right">
         <h4>Escríbenos</h4>
         <label for="c-name">Tu nombre<input id="c-name" name="name" autocomplete="name" required></label>
-        <label for="c-motive">Motivo<select id="c-motive" name="motive"><option>Certificar un récord</option><option>Ser aliado COMBOS RICNES</option><option>Patrocinar un récord</option><option>Ser corresponsal en mi ciudad</option><option>Prensa y alianzas institucionales</option><option>Otro</option></select></label>
+        <label for="c-motive">Motivo<select id="c-motive" name="motive"><option>Certificar un récord</option><option>Ser aliado COMBOS RICNES</option><option>Patrocinar un récord</option><option>Ser corresponsal en mi ciudad</option><option>Postular al Ranking 21</option><option>Confirmar un pago</option><option>Prensa y alianzas institucionales</option><option>Otro</option></select></label>
         <label for="c-msg">Mensaje<textarea id="c-msg" name="msg" rows="4" required placeholder="Cuéntanos tu evento, ciudad y fecha"></textarea></label>
         <p class="err" id="c-err" role="alert"></p>
         <button class="btn btn-gold" type="submit">Enviar por WhatsApp</button>
@@ -1021,20 +1218,17 @@ footer{background:#05060A;border-top:1px solid var(--line)}
       </form>
       <div class="follow"><b>Síguenos en:</b>
         <div class="tb-social">
-          <span title="Facebook"><svg class="ico fill" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></span>
-          <span title="Instagram"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span>
-          <span title="YouTube"><svg class="ico fill" viewBox="0 0 24 24"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.4-1.2.4-3.8.4-3.8s0-2.6-.4-3.8zM10 15V9l5.2 3z"/></svg></span>
-          <span title="TikTok"><svg class="ico fill" viewBox="0 0 24 24"><path d="M16.5 3c.4 2.2 1.8 3.6 4 3.9v3.2a7.6 7.6 0 0 1-4-1.2v6.3A6 6 0 1 1 10.4 9.2v3.3a2.8 2.8 0 1 0 2.9 2.8V3z"/></svg></span>
+          <a href="https://www.facebook.com/share/1A2xQPNKBX/" target="_blank" rel="noopener" title="Facebook · Familia Desafío 21 USA" aria-label="Facebook"><svg class="ico fill" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a><a href="https://www.instagram.com/familiadesafio21usa" target="_blank" rel="noopener" title="Instagram · @familiadesafio21usa" aria-label="Instagram"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="https://www.youtube.com/@familiadesafio21usa" target="_blank" rel="noopener" title="YouTube · Familia Desafío 21 USA" aria-label="YouTube"><svg class="ico fill" viewBox="0 0 24 24"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.4-1.2.4-3.8.4-3.8s0-2.6-.4-3.8zM10 15V9l5.2 3z"/></svg></a>
         </div>
-        <span class="pending">Enlaces por confirmar</span>
+        
       </div>
     </div>
     <div class="foot">
-      <div class="addr"><h5>Contáctenos</h5><span>New Jersey, USA</span><span>Armenia, Quindío, Colombia</span><b>WhatsApp</b><span>+1 (201) 575-7451</span><span>ricnesworldrecords@gmail.com</span></div>
-      <div><h5>Corresponsales</h5><ul><li><a href="#corresponsales">Inscribirme</a></li><li><a href="#corresponsales">Categorías</a></li><li><a href="#certificaciones">Certificaciones</a></li></ul></div>
+      <div class="addr"><h5>Contáctenos</h5><b>USA</b><span>+1 (201) 575-7451</span><b>Colombia</b><span>+57 310 687 8665</span><span>+57 314 334 2241</span><span>ricnesworldrecords@gmail.com</span></div>
+      <div><h5>Corresponsales</h5><ul><li><a href="#alianza">Alianza internacional</a></li><li><a href="#corresponsales">Inscribirme</a></li><li><a href="#corresponsales">Categorías</a></li><li><a href="#certificaciones">Certificaciones</a></li></ul></div>
       <div><h5>Sobre nosotros</h5><ul><li><a href="#quienes">Quiénes somos</a></li><li><a href="#mision">Misión y visión</a></li><li><a href="#historia">Historia</a></li></ul></div>
-      <div><h5>Récords</h5><ul><li><a href="#togadom">TOGA'DOM</a></li><li><a href="#rumba">Rumba World Challenge</a></li><li><a href="#mundial">Mundial Multicolor</a></li><li><a href="#combos">COMBOS RICNES</a></li></ul></div>
-      <div><h5>Enlaces rápidos</h5><ul><li><a href="#contacto">Contacto</a></li><li><a href="terminos.html">Términos y condiciones</a></li><li><a href="privacidad.html">Política de tratamiento de datos</a></li></ul></div>
+      <div><h5>Récords</h5><ul><li><a href="#reto21">Reto 21</a></li><li><a href="#togadom">TOGA'DOM</a></li><li><a href="#rumba">Rumba World Challenge</a></li><li><a href="#mundial">Mundial Multicolor</a></li><li><a href="#combos">COMBOS RICNES</a></li></ul></div>
+      <div><h5>Enlaces rápidos</h5><ul><li><a href="#videos">Videos y ofertas</a></li><li><a href="#contacto">Contacto</a></li><li><a href="terminos.html">Términos y condiciones</a></li><li><a href="privacidad.html">Política de tratamiento de datos</a></li></ul></div>
       <p class="about-f">Red Internacional de Corresponsales en Noticias de Eventos Solidarios. Una marca de RIC NOTIEVENTOS, empresa registrada en New Jersey, USA, en alianza con la Familia Desafío 21USA y la Fundación Proyecto Primero Patria.</p>
     </div>
     <div class="legal-line">
@@ -1046,6 +1240,21 @@ footer{background:#05060A;border-top:1px solid var(--line)}
 </footer>
 
 <a class="wa-float" href="https://wa.me/12015757451" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<dialog class="pay" id="pay" aria-labelledby="pay-title">
+  <div class="pay-in">
+    <div class="pay-top"><div><p class="eyebrow">Pago en línea</p><h3 id="pay-title">Elige cómo pagar</h3></div><button class="x" type="button" data-close aria-label="Cerrar">✕</button></div>
+    <p class="pay-what" id="pay-what"></p>
+    <ul class="pay-list">
+      <li><b>PayPal</b><small>Tarjeta o saldo PayPal · Estados Unidos y el mundo</small><span class="r pending">Enlace por configurar</span></li>
+      <li><b>Wompi</b><small>Tarjeta, PSE, Nequi y Bancolombia · Colombia</small><span class="r pending">Enlace por configurar</span></li>
+      <li><b>Zelle</b><small>Transferencia en Estados Unidos</small><span class="r pending">Datos por confirmar</span></li>
+      <li><b>Nequi</b><small>Transferencia en Colombia · +57 310 687 8665</small><span class="r pending">Por confirmar</span></li>
+    </ul>
+    <button class="btn btn-red" type="button" id="pay-wa">Enviar comprobante por WhatsApp</button>
+    <p class="pay-note">Los pagos se hacen en la página segura de cada pasarela. RICNES no ve ni guarda datos de tarjetas.</p>
+  </div>
+</dialog>
 
 <nav class="mob-bar" aria-label="Accesos rápidos">
   <a href="#inicio"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
@@ -1082,7 +1291,7 @@ footer{background:#05060A;border-top:1px solid var(--line)}
   var drop=document.getElementById('cat-drop');
   drop.addEventListener('click',function(e){if(e.target.tagName==='A')drop.open=false});
   document.addEventListener('click',function(e){if(!drop.contains(e.target))drop.open=false});
-  var map=[['toga','togadom'],['grado','togadom'],['rumba','rumba'],['baile','rumba'],['dj','rumba'],['mundial','mundial'],['deporte','mundial'],['futbol','mundial'],['fútbol','mundial'],['certific','certificaciones'],['precio','certificaciones'],['combo','combos'],['aliado','combos'],['torta','combos'],['corresponsal','corresponsales'],['inscrib','corresponsales'],['desaf','corresponsales'],['funda','mision'],['misi','mision'],['visi','mision'],['quien','quienes'],['quién','quienes'],['historia','historia'],['jorge','historia'],['noticia','noticias'],['contact','contacto'],['whatsapp','contacto'],['correo','contacto']];
+  var map=[['reto','reto21'],['balón','reto21'],['balon','reto21'],['alianza','alianza'],['video','videos'],['oferta','videos'],['ranking','noticias'],['pago','certificaciones'],['pagar','certificaciones'],['toga','togadom'],['grado','togadom'],['rumba','rumba'],['baile','rumba'],['dj','rumba'],['mundial','mundial'],['deporte','mundial'],['futbol','mundial'],['fútbol','mundial'],['certific','certificaciones'],['precio','certificaciones'],['combo','combos'],['aliado','combos'],['torta','combos'],['corresponsal','corresponsales'],['inscrib','corresponsales'],['desaf','corresponsales'],['funda','mision'],['misi','mision'],['visi','mision'],['quien','quienes'],['quién','quienes'],['historia','historia'],['jorge','historia'],['noticia','noticias'],['contact','contacto'],['whatsapp','contacto'],['correo','contacto']];
   document.getElementById('search').addEventListener('submit',function(e){
     e.preventDefault();var q=document.getElementById('q').value.trim().toLowerCase();if(!q)return;
     var hit=map.find(function(m){return q.indexOf(m[0])>-1});
@@ -1094,7 +1303,7 @@ footer{background:#05060A;border-top:1px solid var(--line)}
 
   /* ---- Menú activo y cabecera ---- */
   var head=document.getElementById('site-head'), links=[].slice.call(document.querySelectorAll('#menu a, .mob-bar a'));
-  var secs=['inicio','quienes','records','certificaciones','combos','corresponsales','noticias','contacto'].map(function(id){return document.getElementById(id)});
+  var secs=['inicio','quienes','records','certificaciones','combos','alianza','corresponsales','noticias','contacto'].map(function(id){return document.getElementById(id)});
   function activeNav(){
     var y=scrollY+innerHeight*.3, id='inicio';
     secs.forEach(function(s){if(s&&s.offsetTop<=y)id=s.id});
@@ -1115,6 +1324,15 @@ footer{background:#05060A;border-top:1px solid var(--line)}
 
   /* ---- Solicitar certificación ---- */
   document.querySelectorAll('[data-wa]').forEach(function(b){b.addEventListener('click',function(){openWA('Hola RICNES World Records. Quiero solicitar: '+b.dataset.wa+'.')})});
+
+  /* ---- Pagar ---- */
+  var pay=document.getElementById('pay'), payWhat=document.getElementById('pay-what'), payItem='';
+  document.querySelectorAll('[data-pay]').forEach(function(b){b.addEventListener('click',function(){
+    payItem=b.dataset.pay;payWhat.textContent=payItem;
+    if(pay.showModal)pay.showModal();else openWA('Hola RICNES World Records. Quiero pagar: '+payItem+'.');
+  })});
+  pay.addEventListener('click',function(e){if(e.target===pay||e.target.hasAttribute('data-close'))pay.close()});
+  document.getElementById('pay-wa').addEventListener('click',function(){openWA('Hola RICNES World Records. Quiero pagar o envío el comprobante de: '+payItem+'.');pay.close()});
 
   /* ---- Filtro COMBOS ---- */
   var fbtns=[].slice.call(document.querySelectorAll('#ally-filter button')), allies=[].slice.call(document.querySelectorAll('#ally-grid .ally'));
