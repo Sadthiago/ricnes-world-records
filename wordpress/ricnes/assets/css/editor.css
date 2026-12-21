@@ -1,0 +1,3 @@
+/* Editor: muestra el contenido sobre fondo claro como en el sitio. */
+.editor-styles-wrapper{background:var(--bg,#fff)}
+.editor-styles-wrapper .anim-left,.editor-styles-wrapper .anim-right,.editor-styles-wrapper .anim-zoom{opacity:1!important;transform:none!important}

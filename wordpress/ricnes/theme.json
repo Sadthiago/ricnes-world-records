@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": false,
+		"layout": { "contentSize": "1280px", "wideSize": "1280px" },
+		"spacing": { "blockGap": null, "margin": false, "padding": false },
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [
+				{ "slug": "oro", "name": "Dorado RICNES", "color": "#D4A23A" },
+				{ "slug": "tinta-oro", "name": "Dorado texto", "color": "#8C5F0E" },
+				{ "slug": "rojo", "name": "Rojo Desafío 21", "color": "#D9252D" },
+				{ "slug": "azul", "name": "Azul Fundación", "color": "#1B3F8F" },
+				{ "slug": "negro", "name": "Negro", "color": "#14151B" },
+				{ "slug": "blanco", "name": "Blanco", "color": "#FFFFFF" }
+			]
+		},
+		"typography": { "defaultFontSizes": false, "fontSizes": [], "customFontSize": false, "dropCap": false }
+	},
+	"styles": {
+		"spacing": { "blockGap": "0px" }
+	}
+}
